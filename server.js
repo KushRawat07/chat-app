@@ -6,13 +6,15 @@ const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
 
+// Serve frontend
 app.use(express.static("public"));
 
+// Socket.io logic
 io.on("connection", (socket) => {
     console.log("User connected:", socket.id);
 
-    socket.on("chat message", (data) => {
-        io.emit("chat message", data);
+    socket.on("chat message", (msg) => {
+        io.emit("chat message", msg); // broadcast to all users
     });
 
     socket.on("disconnect", () => {
@@ -20,6 +22,9 @@ io.on("connection", (socket) => {
     });
 });
 
-server.listen(3000, () => {
-    console.log("Server running on http://localhost:3000");
+// Render-compatible PORT setup
+const PORT = process.env.PORT || 3000;
+
+server.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
 });
