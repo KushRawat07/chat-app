@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar (chat list style) -->
+    <div class="sidebar">
+        <div class="sidebar-header">Chats</div>
+        <div class="chat-user">💬 Global Chat</div>
+    </div>
+
+    <!-- Chat area -->
+    <div class="chat-area">
+
+        <div class="chat-header">
+            <div class="avatar">G</div>
+            <div>
+                <div class="name">Global Chat</div>
+                <div class="status">online</div>
+            </div>
+        </div>
+
+        <div id="messages" class="messages"></div>
+
+        <form id="form" class="input-area">
+            <input id="input" placeholder="Type a message..." autocomplete="off"/>
+            <button>➤</button>
+        </form>
+
+    </div>
+
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
